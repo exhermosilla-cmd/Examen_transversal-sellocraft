@@ -60,4 +60,6 @@ public class SelloManual extends OrdenSello{
     public String obtenerResumen() {
         return getCodigo() + " | SelloManual: " + getCantidadUnidades() + " unid., " + caracteres + " caracteres, material " + material + " -> Total $" + calcularValor();
     }
+
+    //soy xoro
 }
