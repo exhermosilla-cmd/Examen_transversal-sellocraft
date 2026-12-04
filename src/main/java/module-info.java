@@ -6,4 +6,5 @@ module cl.sellocraft.sellocraft {
 
     opens cl.sellocraft.sellocraft to javafx.fxml;
     exports cl.sellocraft.sellocraft;
+    exports cl.sellocraft.sellocraft.model;
 }
