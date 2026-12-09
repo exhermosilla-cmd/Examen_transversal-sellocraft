@@ -1,0 +1,171 @@
+/* CSS DEL PROYECTO (RF7).
+   Se conecta con el atributo stylesheets de main-view.fxml y formulario-view.fxml.
+   Cada bloque se aplica a los elementos que tienen esa clase en el FXML
+   (el atributo styleClass). Colores: azul oscuro, rojo y fondo crema.*/
+
+
+/* Tipo de letra y tamaño para toda la aplicacion */
+.root {
+    -fx-font-family: "Arial";
+    -fx-font-size: 13px;
+    -fx-text-fill: #26303b;
+}
+
+/*  Fondo de las dos ventanas  */
+
+.vista-principal,
+.vista-formulario {
+    -fx-background-color: #faf6ee;
+}
+
+/*  Parte de arriba de la ventana principal  */
+
+.encabezado {
+    -fx-background-color: #1f3a5f;
+    -fx-padding: 14 20 12 20;
+    -fx-border-color: #b3392f;
+    -fx-border-width: 0 0 4 0;      /* solo una línea roja abajo */
+}
+
+.titulo {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.subtitulo {
+    -fx-font-size: 12px;
+    -fx-text-fill: #cfd9e6;
+}
+
+/*  Formulario  */
+
+.titulo-formulario {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+/* Cuadro blanco que agrupa los campos de cada sección */
+.seccion {
+    -fx-background-color: white;
+    -fx-border-color: #d9d0bd;
+    -fx-padding: 10 12 12 12;
+}
+
+.titulo-seccion {
+    -fx-font-weight: bold;
+    -fx-text-fill: #b3392f;
+}
+
+.etiqueta {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1f3a5f;
+}
+
+/*  Botones  */
+
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: #1f3a5f;
+    -fx-border-color: #1f3a5f;
+    -fx-padding: 6 16 6 16;
+}
+
+/* Cuando el mouse pasa por encima */
+.button:hover {
+    -fx-background-color: #e8eef6;
+}
+
+.boton-principal {
+    -fx-background-color: #1f3a5f;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.boton-principal:hover {
+    -fx-background-color: #162b47;
+}
+
+.boton-peligro {
+    -fx-text-fill: #b3392f;
+    -fx-border-color: #b3392f;
+}
+
+/*TABLA*/
+
+/* Fondo azul y letras blancas en los títulos de las columnas */
+.table-view .column-header-background {
+    -fx-background-color: #1f3a5f;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: #1f3a5f;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* La columna del valor va alineada a la derecha */
+.table-view .columna-valor.table-cell {
+    -fx-alignment: CENTER-RIGHT;
+}
+
+/* ----- VARIANTE I2: UN COLOR DE FILA DISTINTO PARA CADA ESTADO -----
+   Color por estado de la fila (MainController asigna fila-pendiente, fila-en-proceso o fila-finalizada).
+   Se incluye :odd para sobrescribir el fondo alternado por defecto de la tabla. */
+
+.table-row-cell.fila-pendiente,
+.table-row-cell.fila-pendiente:odd {
+    -fx-background-color: #fff1c9;      /* amarillo */
+}
+
+.table-row-cell.fila-en-proceso,
+.table-row-cell.fila-en-proceso:odd {
+    -fx-background-color: #d9ebff;      /* celeste */
+}
+
+.table-row-cell.fila-finalizada,
+.table-row-cell.fila-finalizada:odd {
+    -fx-background-color: #e3efe0;      /* verde */
+}
+
+/* La fila que el usuario selecciona se pinta azul con letras blancas */
+.table-row-cell:filled:selected {
+    -fx-background-color: #1f3a5f;
+}
+
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
+
+/*  Leyenda de colores (debajo de la tabla)  */
+
+.leyenda-pendiente,
+.leyenda-en-proceso,
+.leyenda-finalizada {
+    -fx-padding: 2 10 2 10;
+}
+
+.leyenda-pendiente {
+    -fx-background-color: #fff1c9;
+}
+
+.leyenda-en-proceso {
+    -fx-background-color: #d9ebff;
+}
+
+.leyenda-finalizada {
+    -fx-background-color: #e3efe0;
+}
+
+/*  Franja de mensajes (abajo de la ventana principal)  */
+
+.barra-mensajes {
+    -fx-background-color: #eef1f6;
+    -fx-padding: 8 20 8 20;
+    -fx-text-fill: #1f3a5f;
+}
