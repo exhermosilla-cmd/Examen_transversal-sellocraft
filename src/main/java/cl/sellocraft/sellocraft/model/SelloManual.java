@@ -12,8 +12,8 @@ public class SelloManual extends OrdenSello{
 
     public SelloManual(String codigo, String descripcion, int cantidadUnidades, String estado, Comprador comprador, int caracteres, String material) {
         super(codigo, descripcion, cantidadUnidades, estado, comprador);
-        this.caracteres = caracteres;
-        this.material = material;
+        setCaracteres(caracteres);
+        setMaterial(material);
     }
 
 
@@ -51,6 +51,7 @@ public class SelloManual extends OrdenSello{
         return getCantidadUnidades() * caracteres * tarifa;//lo multiplica por los caracteres
     }
 
+    //usaremos para el dao
     @Override
     public String getTipo() {
         return "SelloManual";
@@ -60,6 +61,4 @@ public class SelloManual extends OrdenSello{
     public String obtenerResumen() {
         return getCodigo() + " | SelloManual: " + getCantidadUnidades() + " unid., " + caracteres + " caracteres, material " + material + " -> Total $" + calcularValor();
     }
-
-    //soy xoro
 }
