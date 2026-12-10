@@ -1,9 +1,5 @@
--- ============================================================================
--- SelloCraft - script de creación y datos ficticios
--- Compatible con OrdenSelloDao y ConexionBDD (jdbc:mysql://localhost:3306/sellocraft).
--- El DAO usa estos nombres: id_comprador, id_orden y el orden de columnas
--- indicado más abajo (accede a los resultados por posición).
--- ============================================================================
+--sql--
+
 CREATE DATABASE IF NOT EXISTS sellocraft CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci;
 USE sellocraft;
 
