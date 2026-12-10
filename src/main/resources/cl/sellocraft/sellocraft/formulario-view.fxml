@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.RadioButton?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox prefWidth="640.0" spacing="12.0" styleClass="vista-formulario" stylesheets="@estilos.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.sellocraft.sellocraft.controller.FormularioController">
+    <padding>
+        <Insets bottom="18.0" left="20.0" right="20.0" top="16.0" />
+    </padding>
+    <fx:define>
+        <ToggleGroup fx:id="grupoComprador" />
+    </fx:define>
+    <children>
+        <Label fx:id="lblTitulo" styleClass="titulo-formulario" text="Registrar solicitud" />
+
+        <VBox spacing="8.0" styleClass="seccion">
+            <children>
+                <Label styleClass="titulo-seccion" text="Datos de la solicitud" />
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <TextField fx:id="txtCodigo" promptText="SEL-0001" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                        <Label text="Tipo" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+                        <Label text="Descripción" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtDescripcion" promptText="Ej: Sello timbre comercial" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="1" />
+                        <Label text="Unidades (1-100)" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtCantidad" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+                        <Label text="Estado" GridPane.columnIndex="2" GridPane.rowIndex="2" />
+                        <ComboBox fx:id="cmbEstado" maxWidth="Infinity" GridPane.columnIndex="3" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <HBox spacing="12.0">
+            <children>
+                <VBox spacing="8.0" styleClass="seccion" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="titulo-seccion" text="Campos de SelloManual" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="80.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Caracteres (1-500)" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <TextField fx:id="txtCaracteres" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Material" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbMaterial" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+                <VBox spacing="8.0" styleClass="seccion" HBox.hgrow="ALWAYS">
+                    <children>
+                        <Label styleClass="titulo-seccion" text="Campos de SelloAutomatico" />
+                        <GridPane hgap="10.0" vgap="8.0">
+                            <columnConstraints>
+                                <ColumnConstraints minWidth="60.0" prefWidth="70.0" />
+                                <ColumnConstraints hgrow="ALWAYS" minWidth="80.0" />
+                            </columnConstraints>
+                            <children>
+                                <Label text="Tamaño" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                                <ComboBox fx:id="cmbTamano" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+                                <Label text="Tinta" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                                <ComboBox fx:id="cmbTinta" maxWidth="Infinity" promptText="Seleccione" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                            </children>
+                        </GridPane>
+                    </children>
+                </VBox>
+            </children>
+        </HBox>
+
+        <VBox spacing="8.0" styleClass="seccion">
+            <children>
+                <Label styleClass="titulo-seccion" text="Comprador" />
+                <HBox alignment="CENTER_LEFT" spacing="20.0">
+                    <children>
+                        <RadioButton fx:id="rbExistente" mnemonicParsing="false" selected="true" text="Comprador existente" toggleGroup="$grupoComprador" />
+                        <RadioButton fx:id="rbNuevo" mnemonicParsing="false" text="Registrar comprador nuevo" toggleGroup="$grupoComprador" />
+                    </children>
+                </HBox>
+                <GridPane hgap="10.0" vgap="8.0">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                        <ColumnConstraints minWidth="110.0" prefWidth="120.0" />
+                        <ColumnConstraints hgrow="ALWAYS" minWidth="120.0" />
+                    </columnConstraints>
+                    <children>
+                        <Label text="Existente" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cmbComprador" maxWidth="Infinity" promptText="Seleccione un comprador" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="0" />
+                        <Label text="Código" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCompCodigo" promptText="ENT-0001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Nombre" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtCompNombre" promptText="Nombre del comprador" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+                        <Label text="Correo" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                        <TextField fx:id="txtCompCorreo" promptText="nombre@dominio.cl" GridPane.columnIndex="1" GridPane.columnSpan="3" GridPane.rowIndex="2" />
+                    </children>
+                </GridPane>
+            </children>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Button fx:id="btnCancelar" cancelButton="true" mnemonicParsing="false" onAction="#onCancelar" text="Cancelar" />
+                <Button fx:id="btnGuardar" defaultButton="true" mnemonicParsing="false" onAction="#onGuardar" styleClass="boton-principal" text="Registrar" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
