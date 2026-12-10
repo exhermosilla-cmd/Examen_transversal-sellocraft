@@ -13,20 +13,10 @@ public class SelloAutomatico extends OrdenSello {
     public SelloAutomatico() {
     }
 
-    @Override
-    public int calcularValor() {
-        return 0;
-    }
-
-    @Override
-    public String getTipo() {
-        return "";
-    }
-
     public SelloAutomatico(String codigo, String descripcion, int cantidadUnidades, String estado, Comprador comprador, String tamano, String tinta) {
         super(codigo, descripcion, cantidadUnidades, estado, comprador);
-        this.tamano = tamano;
-        this.tinta = tinta;
+        setTamano(tamano);
+        setTinta(tinta);
     }
 
     public String getTamano() {
@@ -59,8 +49,24 @@ public class SelloAutomatico extends OrdenSello {
         this.tinta = ti;
     }
 
+    //METODOS CLASE ABSTRACTA//
+
+    //Calcula el precio total de una orden de sellos automatico segun sus características y cantidad.
+    @Override
+    public int calcularValor() {
+        int tarifaTamano = tamano.equals("pequeño") ? TARIFA_PEQUENO : TARIFA_GRANDE; //pregunta si el tamaño es pequeño o grande para asignarle el valor
+        int recargoTinta = tinta.equals("color") ? RECARGO_COLOR : RECARGO_NEGRA; //lo mismo pero con el color
+        return getCantidadUnidades() * (tarifaTamano + recargoTinta);//calcula el total de ello
+    }
+
+    //usaremos para el .equals del dao
+    @Override
+    public String getTipo() {
+        return "SelloAutomatico";
+    }
+
     @Override
     public String obtenerResumen() {
-        return "";
+        return getCodigo() + " | SelloAutomatico: " + getCantidadUnidades() + " unid., tamaño " + tamano + ", tinta " + tinta + " -> Total $" + calcularValor();
     }
 }

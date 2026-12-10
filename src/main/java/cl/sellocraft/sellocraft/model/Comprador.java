@@ -11,9 +11,9 @@ public class Comprador {
 
     public Comprador(int id, String codigo, String nombre, String correo) {
         this.id = id;
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.correo = correo;
+        setCodigo(codigo);
+        setNombre(nombre);
+        setCorreo(correo);
     }
 
     public int getId() {
@@ -72,7 +72,7 @@ public class Comprador {
         int punto = limpio.indexOf('.', arroba);//Busca '.' pero empieza a buscar desde la posición (arroba) en adelante
 
 
-                        //verifica si hay otro arroba || que almenos una letra entre el @ y el '.'|| que el punto no sea el último carcater
+        //verifica si hay otro arroba || que almenos una letra entre el @ y el '.'|| que el punto no sea el último carcater
         if (arroba <= 0 || arroba != limpio.lastIndexOf('@') || punto <= arroba + 1  || punto == limpio.length() - 1) {
             throw new IllegalArgumentException("El correo debe tener un formato válido (ej: nombre@dominio.cl).");
         }
