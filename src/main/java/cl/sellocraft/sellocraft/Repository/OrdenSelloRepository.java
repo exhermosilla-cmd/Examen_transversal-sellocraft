@@ -14,8 +14,6 @@ public class OrdenSelloRepository {
         this.dao = dao;
     }
 
-    // Solicitudes
-
     public List<OrdenSello> listar() {
         return dao.listar();
     }

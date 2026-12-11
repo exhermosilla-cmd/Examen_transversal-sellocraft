@@ -30,14 +30,12 @@ public class MainController {
     private static final String ESTILO_PENDIENTE = "fila-pendiente";
     private static final String ESTILO_EN_PROCESO = "fila-en-proceso";
     private static final String ESTILO_FINALIZADA = "fila-finalizada";
-
-    // Búsqueda y botones
+    // Busqueda y botones
     @FXML
     private TextField txtBuscar;
     @FXML private Button btnNuevo;
     @FXML private Button btnEditar;
     @FXML private Button btnEliminar;
-
     // Tabla
     @FXML private TableView<OrdenSello> tablaOrdenes;
     @FXML private TableColumn<OrdenSello, String> colCodigo;
@@ -45,15 +43,11 @@ public class MainController {
     @FXML private TableColumn<OrdenSello, String> colComprador;
     @FXML private TableColumn<OrdenSello, String> colEstado;
     @FXML private TableColumn<OrdenSello, Number> colValor;
-
-    // Mensajes
     @FXML private Label lblMensaje;
-
-    // Todas las solicitudes leídas desde la base de datos.
+    // avisa a la interfaz cada vez que cambia, así la tabla se actualiza sola
     private final ObservableList<OrdenSello> ordenes = FXCollections.observableArrayList();
-
-    // Lo que muestra la tabla: las solicitudes que coinciden con la búsqueda
-    private FilteredList<OrdenSello> ordenesFiltradas;
+    // Lo que muestra la tabla las solicitudes que coinciden con la búsqueda
+    private FilteredList<OrdenSello> ordenesFiltradas;//Busqueda en tiempo Real
 
     private final NumberFormat formatoPesos = NumberFormat.getIntegerInstance(Locale.forLanguageTag("es-CL"));
 
@@ -74,7 +68,7 @@ public class MainController {
         colComprador.setCellValueFactory(d -> new SimpleStringProperty(
                 d.getValue().getComprador() == null ? "(sin comprador)" : d.getValue().getComprador().getNombre()));
         colEstado.setCellValueFactory(d -> new SimpleStringProperty(d.getValue().getEstado()));
-        colValor.setCellValueFactory(d -> new SimpleIntegerProperty(d.getValue().calcularValor()));
+        colValor.setCellValueFactory(d -> new SimpleIntegerProperty(d.getValue().calcularValor())); //polimorfismo ya que este se comporta dependiendo el tipo
         colValor.setCellFactory(columna -> new TableCell<>() {
             @Override
             protected void updateItem(Number valor, boolean vacia) {
@@ -189,8 +183,9 @@ public class MainController {
             Parent root = loader.load();
 
             // Transferencia de datos al controlador de la vista secundaria
-            FormularioController formulario = loader.getController();
-            formulario.configurar(repositorio, orden);
+            FormularioController formulario = loader.getController(); //loader es el encargado de leer el archivo visual // Al hacer getController()
+            formulario.configurar(repositorio, orden);               // te da acceso al archivo de codigo (FormularioController)
+
 
             Stage ventana = new Stage();
             ventana.setTitle(orden == null ? "Registrar solicitud" : "Editar solicitud " + orden.getCodigo());

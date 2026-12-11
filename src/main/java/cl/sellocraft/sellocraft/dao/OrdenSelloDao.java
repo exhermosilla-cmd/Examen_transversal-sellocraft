@@ -22,7 +22,8 @@ public class OrdenSelloDao implements IntSello{
     public boolean agregar(OrdenSello orden) {
         try {
             String sql="INSERT INTO orden_sello (codigo,tipo,descripcion,cantidad_unidades,estado,id_comprador) VALUES (?,?,?,?,?,?) ";
-            try ( PreparedStatement pstm=cone.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);){
+            try ( PreparedStatement pstm=cone.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS);){//con esto podemos podemos asegurar que la llave sea
+                                                                                                        // unica ya que se incrementa automaticamente
                 pstm.setString(1, orden.getCodigo());
                 pstm.setString(2, orden.getTipo());
                 pstm.setString(3, orden.getDescripcion());
